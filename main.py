@@ -75,8 +75,42 @@ def show_history():
         print(f"  [{record[3]}] {record[1]} = {record[2]}")
 
 
+def show_statistics():
+    """Показывает статистику по всем вычислениям."""
+    statistics = db_manager.get_statistics()
+
+    if statistics["count"] == 0:
+        print("История пуста — статистики нет.")
+        return
+
+    print("\n--- Статистика вычислений ---")
+    print(f"  Всего вычислений: {statistics['count']}")
+    print(f"  Среднее значение: {statistics['average']:.2f}")
+    print(f"  Наибольшее значение: {statistics['maximum']}")
+    print(f"  Наименьшее значение: {statistics['minimum']}")
+
+
+def search_in_history():
+    """Ищет вычисления по ключевому слову в выражении."""
+    keyword = input("Введите ключевое слово для поиска: ").strip()
+
+    if not keyword:
+        print("Ключевое слово не задано.")
+        return
+
+    records = db_manager.search_history(keyword)
+
+    if not records:
+        print(f"По запросу «{keyword}» ничего не найдено.")
+        return
+
+    print(f"\n--- Результаты поиска «{keyword}» ---")
+    for record in records:
+        print(f"  [{record[3]}] {record[1]} = {record[2]}")
+
+
 def main():
-    print("=== Модульный Калькулятор v3.0 (с историей) ===")
+    print("=== Модульный Калькулятор v3.1 (с историей) ===")
 
     db_manager.init_db()
 
@@ -85,6 +119,8 @@ def main():
         print("1. Выполнить вычисление")
         print("2. Показать историю (последние 10)")
         print("3. Очистить историю")
+        print("4. Показать статистику")
+        print("5. Поиск по истории")
         print("0. Выход")
 
         choice = input("Выберите действие: ")
@@ -99,6 +135,10 @@ def main():
         elif choice == '3':
             db_manager.clear_history()
             print("История очищена.")
+        elif choice == '4':
+            show_statistics()
+        elif choice == '5':
+            search_in_history()
         else:
             print("Неверный выбор. Попробуйте снова.")
 

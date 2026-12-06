@@ -69,3 +69,39 @@ flowchart TD
     E -.->|"a меньше 0"| N
     N --> O[Сообщение об ошибке]
 ```
+
+## Работа с базой данных
+
+История вычислений хранится в базе SQLite: файл `history.db`, таблица `history`
+(поля `id`, `expression`, `result`, `timestamp`). Файл базы исключён из Git
+через `.gitignore`.
+
+### Функции модуля db_manager.py
+
+- `get_connection()` — открывает соединение с базой `history.db`;
+- `init_db()` — создаёт таблицу `history`, если её ещё нет;
+- `save_record(expression, result)` — сохраняет вычисление и возвращает его id;
+- `get_history(limit=10)` — возвращает последние записи;
+- `get_statistics()` — количество вычислений, среднее, наибольшее и наименьшее значения;
+- `search_history(keyword)` — поиск записей по ключевому слову в выражении;
+- `clear_history()` — удаляет все записи.
+
+### Блок-схема работы с базой данных
+
+```mermaid
+flowchart TD
+    A(["Запуск main.py"]) --> B["init_db(): создание history.db"]
+    B --> C{"Меню"}
+    C -->|"1"| D["perform_calculation()"]
+    D --> E["save_record(): INSERT"]
+    E --> C
+    C -->|"2"| F["get_history(): последние 10 записей"]
+    F --> C
+    C -->|"3"| G["clear_history(): DELETE"]
+    G --> C
+    C -->|"4"| H["get_statistics(): COUNT, AVG, MAX, MIN"]
+    H --> C
+    C -->|"5"| I["search_history(): SELECT ... LIKE"]
+    I --> C
+    C -->|"0"| J(["Выход"])
+```

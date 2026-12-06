@@ -92,6 +92,60 @@ def get_history(limit: int = 10) -> list:
     return records
 
 
+def get_statistics() -> dict:
+    """
+    Возвращает статистику по всем вычислениям в истории.
+
+    Returns:
+        dict: Словарь с ключами count (общее количество вычислений),
+              average (среднее значение результатов), maximum (наибольший
+              результат) и minimum (наименьший результат). Если история
+              пуста, числовые значения равны None.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT COUNT(*), AVG(result), MAX(result), MIN(result) FROM history"
+    )
+
+    count, average, maximum, minimum = cursor.fetchone()
+    conn.close()
+
+    return {
+        "count": count,
+        "average": average,
+        "maximum": maximum,
+        "minimum": minimum,
+    }
+
+
+def search_history(keyword: str) -> list:
+    """
+    Ищет записи истории по ключевому слову в выражении.
+
+    Args:
+        keyword (str): Часть выражения для поиска (например, "5").
+
+    Returns:
+        list: Список кортежей (id, expression, result, timestamp),
+              в выражении которых встречается keyword.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT id, expression, result, timestamp FROM history "
+        "WHERE expression LIKE ? ORDER BY id DESC",
+        ("%" + keyword + "%",)
+    )
+
+    records = cursor.fetchall()
+    conn.close()
+
+    return records
+
+
 def clear_history():
     """Удаляет все записи из истории."""
     conn = get_connection()
