@@ -1,64 +1,52 @@
-# Автор: Стареньков А.С., группа ПРЗ-23, 14.10.2026
+"""
+Главный модуль приложения «Калькулятор».
+Отвечает за взаимодействие с пользователем.
+"""
+import calc_logic
+
+
 def get_number(prompt: str) -> float:
-    """
-    Запрашивает у пользователя число с проверкой ввода.
-    Повторяет запрос, пока не будет введено корректное число.
-    """
+    """Запрашивает у пользователя число с обработкой ошибок."""
     while True:
-        value = input(prompt)
         try:
-            return float(value)
+            return float(input(prompt))
         except ValueError:
-            print("Ошибка: введено не число. Попробуйте еще раз.")
+            print("Ошибка: введите корректное число!")
 
 
 def get_operation() -> str:
-    """
-    Запрашивает у пользователя математическую операцию.
-    Повторяет запрос, пока не будет введен один из символов: +, -, *, /, **
-    """
+    """Запрашивает операцию, пока не будет введена допустимая."""
     valid_operations = ['+', '-', '*', '/', '**']
     while True:
-        op = input("Введите операцию (+, -, *, /, **): ").strip()
-        if op in valid_operations:
-            return op
-        print("Ошибка: недопустимая операция. Используйте только +, -, *, /, **.")
-
-
-def calculate(num1: float, num2: float, operation: str):
-    """
-    Выполняет математическую операцию и обрабатывает деление на ноль.
-    Всегда возвращает кортеж: (результат, сообщение_об_ошибке).
-    """
-    if operation == '+':
-        return num1 + num2, None
-    elif operation == '-':
-        return num1 - num2, None
-    elif operation == '*':
-        return num1 * num2, None
-    elif operation == '/':
-        if num2 == 0:
-            return None, "Ошибка: делить на ноль нельзя!"
-        return num1 / num2, None
-    elif operation == '**':
-        return num1 ** num2, None
+        operation = input("Введите операцию (+, -, *, /, **): ").strip()
+        if operation in valid_operations:
+            return operation
+        print("Ошибка: недопустимая операция.")
 
 
 def main():
-    print("=== Консольный калькулятор ===")
-    
+    print("=== Модульный калькулятор v2.0 ===")
+
+    operation = get_operation()
     number1 = get_number("Введите первое число: ")
     number2 = get_number("Введите второе число: ")
-    operation = get_operation()
 
-    result, error = calculate(number1, number2, operation)
+    try:
+        if operation == '+':
+            result = calc_logic.add(number1, number2)
+        elif operation == '-':
+            result = calc_logic.subtract(number1, number2)
+        elif operation == '*':
+            result = calc_logic.multiply(number1, number2)
+        elif operation == '/':
+            result = calc_logic.divide(number1, number2)
+        elif operation == '**':
+            result = calc_logic.power(number1, number2)
 
-    if error:
-        print(error)
-    else:
-        if result.is_integer():
-            result = int(result)
-        print(f"Результат: {number1} {operation} {number2} = {result}")
+        print(f"Результат: {result}")
+
+    except ValueError as error:
+        print(f"Ошибка вычисления: {error}")
 
 
 if __name__ == "__main__":
