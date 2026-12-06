@@ -74,3 +74,20 @@ def power(a: float, b: float) -> float:
         Результат возведения в степень.
     """
     return a ** b
+
+
+def square_root(a: float) -> float:
+    """Вычисляет квадратный корень числа.
+
+    Args:
+        a: Подкоренное выражение.
+
+    Returns:
+        Квадратный корень из числа a.
+
+    Raises:
+        ValueError: Если число отрицательное.
+    """
+    if a < 0:
+        raise ValueError("Нельзя извлечь корень из отрицательного числа!")
+    return math.sqrt(a)
