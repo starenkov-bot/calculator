@@ -10,3 +10,9 @@ Thumbs.db
 # Файлы базы данных
 history.db
 *.db
+
+# Виртуальное окружение
+venv/
+
+# Кэш pytest
+.pytest_cache/
