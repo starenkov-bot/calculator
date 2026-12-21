@@ -1,7 +1,27 @@
-# Скомпилированные файлы Pyton
+# Скомпилированные файлы Python
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# Скомпилированные файлы C/C++
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dll
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
 # Файлы ОС
 .DS_Store
@@ -10,9 +30,6 @@ Thumbs.db
 # Файлы базы данных
 history.db
 *.db
-
-# Виртуальное окружение
-venv/
 
 # Кэш pytest
 .pytest_cache/
