@@ -109,6 +109,17 @@ def search_in_history():
         print(f"  [{record[3]}] {record[1]} = {record[2]}")
 
 
+def calculate_sum(*numbers: float) -> float:
+    """Вычисляет сумму произвольного количества чисел.
+
+    Args:
+        *numbers: Числа, которые нужно сложить.
+
+    Returns:
+        Сумма переданных чисел.
+    """
+    return sum(numbers)
+
 def main():
     print("=== Модульный Калькулятор v3.1 (с историей) ===")
 
